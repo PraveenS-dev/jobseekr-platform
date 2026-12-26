@@ -168,7 +168,7 @@ class User extends Authenticatable implements JWTSubject
         $request = request();
         $user = User::findOrFail($id);
 
-        $disk = env('FILESYSTEM_DISK', 'public');
+        $disk = config('filesystems.default', 'public');
         $upload_path = 'uploads/users/cover_images';
 
         if ($request->hasFile('image')) {
@@ -188,7 +188,6 @@ class User extends Authenticatable implements JWTSubject
 
             $path = $file->storeAs($upload_path, $filename, [
                 'disk' => $disk,
-                'visibility' => $disk === 's3' ? 'public' : null,
             ]);
 
             $cover_img_path = $disk === 's3'
@@ -211,7 +210,7 @@ class User extends Authenticatable implements JWTSubject
         $request = request();
         $user = User::findOrFail($id);
 
-        $disk = env('FILESYSTEM_DISK', 'public');
+        $disk = config('filesystems.default', 'public');
         $upload_path = 'uploads/users/profile_images';
 
         if ($request->hasFile('image')) {
@@ -231,7 +230,6 @@ class User extends Authenticatable implements JWTSubject
 
             $path = $file->storeAs($upload_path, $filename, [
                 'disk' => $disk,
-                'visibility' => $disk === 's3' ? 'public' : null,
             ]);
 
             $profile_path = $disk === 's3'
